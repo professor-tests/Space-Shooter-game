@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Shooter - GAME</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='80'>🚀</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!--srt scrn-->
+    <div id="startScreen" class="screen">
+        <div class="stars-bg"></div>
+        <div class="start-content">
+            <div class="logo-container">
+                <div class="rocket-icon">🚀</div>
+                <h1 class="game-title">SPACE<span>SHOOTER</span></h1>
+                <p class="subtitle">Projet 2S Coding Web4Jobs <br> Samir El Hazmioui 8</p>
+            </div>
+
+            <div class="difficulty-section">
+                <h3>Choisir la difficulté</h3>
+                <div class="difficulty-buttons">
+                    <button class="diff-btn" data-level="easy" onclick="setDifficulty('easy')">
+                        <span class="diff-icon">⭐</span>
+                        <span class="diff-name">Facile</span>
+                    </button>
+                    <button class="diff-btn active" data-level="medium" onclick="setDifficulty('medium')">
+                        <span class="diff-icon">⭐⭐</span>
+                        <span class="diff-name">Moyen</span>
+                    </button>
+                    <button class="diff-btn" data-level="hard" onclick="setDifficulty('hard')">
+                        <span class="diff-icon">⭐⭐⭐</span>
+                        <span class="diff-name">Difficile</span>
+                    </button>
+                </div>
+            </div>
+
+            <button id="startBtn" class="btn-start" onclick="startGame()">
+                <span class="btn-text">▶ COMMENCER</span>
+                <span class="btn-glow"></span>
+            </button>
+
+            <div class="controls-info">
+                <div class="control-item">
+                    <kbd>←</kbd><kbd>→</kbd> Déplacer
+                </div>
+                <div class="control-item">
+                    <kbd>ESPACE</kbd> Tirer
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!--gm scrn-->
+    <div id="gameScreen" class="screen hidden">
+        <!--hud-->
+        <div id="hud">
+            <div class="hud-item">
+                <span class="hud-label">SCORE</span>
+                <span id="scoreDisplay" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">NIVEAU</span>
+                <span id="levelDisplay" class="hud-value">1</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">VIES</span>
+                <span id="livesDisplay" class="hud-value">❤️❤️❤️</span>
+            </div>
+            <div class="hud-item">
+                <span class="hud-label">RECORD</span>
+                <span id="highScoreDisplay" class="hud-value">0</span>
+            </div>
+        </div>
+
+        <!-- gm cns-->
+        <canvas id="gameCanvas"></canvas>
+
+        <!--ps btn-->
+        <button id="pauseBtn" class="pause-button" onclick="togglePause()">⏸</button>
+
+        <!--ovl ps-->
+        <div id="pauseOverlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2>⏸ PAUSE</h2>
+                <button class="btn-resume" onclick="togglePause()">▶ Continuer</button>
+                <button class="btn-quit" onclick="quitToMenu()">🏠 Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!--gm ovr scrn-->
+    <div id="gameOverScreen" class="screen hidden">
+        <div class="gameover-content">
+            <h1 class="gameover-title">GAME OVER</h1>
+            <div class="final-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Score Final</span>
+                    <span id="finalScore" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Niveau Atteint</span>
+                    <span id="finalLevel" class="stat-value">1</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Ennemis Détruits</span>
+                    <span id="finalKills" class="stat-value">0</span>
+                </div>
+                <div class="stat-item highlight">
+                    <span class="stat-label">Meilleur Score</span>
+                    <span id="finalHighScore" class="stat-value">0</span>
+                </div>
+            </div>
+            <div id="newRecordBadge" class="new-record hidden">
+                🏆 NOUVEAU RECORD! 🏆
+            </div>
+            <div class="gameover-buttons">
+                <button class="btn-restart" onclick="startGame()">🔄 Rejouer</button>
+                <button class="btn-menu" onclick="quitToMenu()">🏠 Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <!--mbl controls//-->
+    <div id="mobileControls" class="hidden">
+        <button class="mobile-btn" id="btnLeft" ontouchstart="mobileMove('left')" ontouchend="mobileStop()">◀</button>
+        <button class="mobile-btn" id="btnShoot" ontouchstart="mobileShoot()">🔥</button>
+        <button class="mobile-btn" id="btnRight" ontouchstart="mobileMove('right')" ontouchend="mobileStop()">▶</button>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
